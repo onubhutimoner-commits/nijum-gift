@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nijum-এর জন্য সারপ্রাইজ গিফট</title>
+  <style>
+    :root {
+      --bg-1: #fff3ec;
+      --bg-2: #ffe1d9;
+      --gold: #c69c53;
+      --maroon: #6e1f2d;
+      --ink: #3c2329;
+      --card: rgba(255, 250, 246, 0.92);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-1), var(--bg-2));
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(110, 31, 45, 0.16);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      color: var(--maroon);
+      background: #fff0ea;
+      border: 1px solid rgba(198, 156, 83, 0.55);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 24px;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-bottom: 22px;
+    }
+    .gift-box-btn {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 18px;
+      border-radius: 26px;
+      border: 2px dashed var(--gold);
+      background: linear-gradient(145deg, #fff8f2, #ffe7dc);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 26px rgba(198, 156, 83, 0.24);
+    }
+    .gift-box-btn:hover { transform: translateY(-4px) scale(1.02); }
+    .gift-box-btn .icon { font-size: 62px; line-height: 1; margin-bottom: 8px; }
+    .gift-box-btn .label { font-size: 14px; font-weight: 700; color: var(--maroon); }
+    .reveal {
+      display: none;
+      animation: popIn 0.45s ease forwards;
+      background: #fffaf6;
+      border: 1px solid rgba(198, 156, 83, 0.45);
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-top: 10px;
+    }
+    .reveal.open { display: block; }
+    .poem {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--maroon);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    button.action-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    button.action-btn:active { transform: scale(0.97); }
+    .primary {
+      background: linear-gradient(135deg, #8c2638, #5c1623);
+      color: #fff;
+    }
+    .secondary {
+      background: #ffe8de;
+      color: var(--maroon);
+      border: 1px solid var(--gold) !important;
+    }
+    .extra-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--ink);
+      min-height: 22px;
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-frame">
+    <div class="badge">🦋 ১৬–১৭ তারিখের হিসাব</div>
+    <h1>ঐ পেত্নী! Nijum</h1>
+    <p class="subtitle">সিল করা বক্সে চাপ দিলে আসল সারপ্রাইজ খুলবে</p>
+
+    <button class="gift-box-btn" id="openGiftBtn" type="button" aria-label="সারপ্রাইজ খোলো">
+      <span class="icon">🎁</span>
+      <span class="label">এখানে চাপ দে</span>
+    </button>
+
+    <section class="reveal" id="revealBox" aria-live="polite">
+      <div class="poem">
+        ১৬–১৭ তারিখ ছিলি কোথায় লুকিয়ে,<br />
+        চাবি আর চিঠি রেখে গেলাম মনে জড়িয়ে।<br />
+        এবার কিন্তু দেখা না করলে চলবে না,<br />
+        নইলে পেত্নী ডাক আর থামবে না!
+      </div>
+
+      <div class="actions">
+        <button class="action-btn primary" id="meetBtn" type="button">দেখা করবি তো? 🏍️</button>
+        <button class="action-btn secondary" id="extraBtn" type="button">চাপ দিলে আর একটু সারপ্রাইজ ✨</button>
+      </div>
+      <div class="extra-msg" id="extraMsg"></div>
+    </section>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("openGiftBtn");
+    const revealBox = document.getElementById("revealBox");
+    const meetBtn = document.getElementById("meetBtn");
+    const extraBtn = document.getElementById("extraBtn");
+    const extraMsg = document.getElementById("extraMsg");
+
+    const colors = ["#d9534f", "#f0ad4e", "#c69c53", "#ff7aa2", "#7b2cbf"];
+    function launchConfetti(count = 42) {
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+        piece.style.animationDelay = (Math.random() * 0.45) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4800);
+      }
+    }
+
+    openBtn.addEventListener("click", () => {
+      openBtn.querySelector(".icon").textContent = "💌";
+      openBtn.querySelector(".label").textContent = "খুলে গেছে!";
+      revealBox.classList.add("open");
+      launchConfetti(55);
+    });
+
+    const surprises = [
+      "🔑 চাবির রিং রেডি, শুধু তোর 'হ্যাঁ' শোনার অপেক্ষা!",
+      "🏮 লণ্ঠন জ্বালিয়ে রাখলাম—পরের বার মিস করলে জরিমানা কফি!",
+      "🦋 প্রজাপতিও সাক্ষী, ১৬–১৭ তারিখের বাকি গল্প সামনাসামনি হবে।"
+    ];
+    let idx = 0;
+
+    meetBtn.addEventListener("click", () => {
+      extraMsg.textContent = "দারুণ! তাহলে সময় ঠিক করে ফেল—দেরি করিস না।";
+      launchConfetti(30);
+    });
+
+    extraBtn.addEventListener("click", () => {
+      extraMsg.textContent = surprises[idx % surprises.length];
+      idx++;
+      launchConfetti(22);
+    });
+  </script>
+</body>
+</html>
