@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nijhum — VIP Best Friend Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #120912;
+      --bg-2: #2b1024;
+      --rose: #ff6b9d;
+      --rose-soft: #ffc2d6;
+      --gold: #f4c96b;
+      --cream: #fff8f5;
+      --card-bg: rgba(255, 249, 246, 0.97);
+      --ink: #27101b;
+      --muted: #5d3d4c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 107, 157, 0.28), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(244, 201, 107, 0.22), transparent 48%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--cream);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .orb-a { width: 280px; height: 280px; background: #ff4d8d; top: -70px; left: -70px; }
+    .orb-b { width: 320px; height: 320px; background: #e8b34e; bottom: -90px; right: -80px; }
+
+    .vip-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 32px;
+      padding: 24px 18px 26px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #2d1022, #5a1637);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 201, 107, 0.55);
+    }
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7c1836;
+      background: #ffe3ec;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 27px;
+      line-height: 1.25;
+      color: #4f0e24;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .vault {
+      background: linear-gradient(155deg, #1b0b16, #3d142c);
+      border-radius: 24px;
+      padding: 20px 15px;
+      border: 1.5px solid rgba(244, 201, 107, 0.65);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .seal-btn {
+      width: 146px;
+      height: 146px;
+      margin: 0 auto 14px;
+      border-radius: 30px;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 30% 20%, #9b2653, #3c0d22 78%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(255, 107, 157, 0.35);
+      transition: transform 0.25s ease;
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+    .seal-btn:active { transform: scale(0.95); }
+    .seal-icon { font-size: 54px; line-height: 1.05; margin-bottom: 6px; }
+    .seal-text { font-size: 13px; font-weight: 700; color: #ffe7ad; }
+
+    .mood-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 13px;
+      text-align: left;
+    }
+    .mood-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #ffdbe7;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+    .bar-bg {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, #ff6b9d, #f4c96b);
+      border-radius: 999px;
+      transition: width 0.55s ease;
+    }
+
+    .reveal {
+      display: none;
+      animation: rise 0.45s ease forwards;
+    }
+    .reveal.show { display: block; }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      border: 1px solid rgba(79, 14, 36, 0.2);
+      background: #fff3f6;
+      color: #4f0e24;
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #6e1532, #3c0a1b);
+      color: #ffe9b5;
+      border-color: #3c0a1b;
+    }
+
+    .panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid rgba(244, 201, 107, 0.7);
+      border-radius: 20px;
+      padding: 16px;
+      color: #2c121e;
+      line-height: 1.85;
+      font-size: 14.5px;
+      box-shadow: 0 8px 22px rgba(79, 14, 36, 0.06);
+    }
+    .panel.active { display: block; }
+
+    .meaning-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .meaning-list li {
+      background: #fff6f8;
+      border-left: 3px solid #d9467b;
+      padding: 8px 11px;
+      border-radius: 0 12px 12px 0;
+      font-size: 13.5px;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, #fff8ea, #ffeef3);
+      border: 1.5px dashed #d6a449;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 600;
+      color: #4f0e24;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 15px;
+      padding: 12px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #87163b, #4c0c21);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #ffe5ee;
+      color: #5c1029;
+      border: 1px solid #f4c96b;
+    }
+
+    .reply-box {
+      margin-top: 12px;
+      min-height: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #6b1330;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -18px;
+      width: 9px;
+      height: 15px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 30;
+      animation: fall linear forwards;
+    }
+
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 12px 28px rgba(255, 107, 157, 0.3); }
+      50% { box-shadow: 0 16px 40px rgba(244, 201, 107, 0.6); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fall {
+      to { transform: translateY(112vh) rotate(720deg); opacity: 0.95; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <main class="vip-shell">
+    <div class="top-bar">
+      <span class="badge">👑 VIP BEST FRIEND</span>
+      <span class="tag-pill">Nijhum Edition</span>
+    </div>
+
+    <div class="hero">
+      <h1>একটা চুপ থাকা চিঠি, Nijhum</h1>
+      <p class="subtitle">রাগ, অভিমান আর বেস্ট ফ্রেন্ড থাকার আসল মানে</p>
+    </div>
+
+    <section class="vault">
+      <button class="seal-btn" id="openVault" type="button">
+        <span class="seal-icon">💌</span>
+        <span class="seal-text">সিল খোলো</span>
+      </button>
+
+      <div class="mood-box">
+        <div class="mood-head">
+          <span>অভিমান ও দূরত্ব মিটার</span>
+          <span id="meterLabel">রাগ জমে আছে</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="meterFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="revealArea">
+      <div class="nav-tabs">
+        <button class="tab active" data-p="meaning" type="button">অর্থ</button>
+        <button class="tab" data-p="emotion" type="button">ইমোশন</button>
+        <button class="tab" data-p="honest" type="button">সত্যি কথা</button>
+        <button class="tab" data-p="pass" type="button">পাস</button>
+      </div>
+
+      <div class="panel active" id="p-meaning">
+        <strong>Best Friend / বেস্ট ফ্রেন্ড মানে কী?</strong>
+        <ul class="meaning-list">
+          <li><strong>গুরুত্ব দেওয়া:</strong> ব্যস্ততার মাঝেও ছোট্ট একটা খোঁজ রাখা।</li>
+          <li><strong>কষ্ট না দেওয়া:</strong> ইচ্ছে করে মন খারাপ না করা, দূরে ঠেলে না দেওয়া।</li>
+          <li><strong>সুখ-দুঃখের সাথি:</strong> হাসির দিনেও থাকা, ভাঙনের দিনেও হাত না ছাড়া।</li>
+          <li><strong>পাশে থাকা:</strong> কোনো শর্ত ছাড়া নিজের মানুষ হয়ে থাকা।</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="p-emotion">
+        তুই যখন ঠিক সময়ে লাইনে থাকিস না, রিপ্লাই দেরিতে আসে, আর মনে হয় তুই রাগান্বিত—তখন আসলে কোনো বড় অভিযোগ নয়, শুধু একটা শূন্যতা লাগে। বেস্ট ফ্রেন্ড দূরে গেলে শব্দগুলো ভারী হয়ে যায়।
+      </div>
+
+      <div class="panel" id="p-honest">
+        <div class="quote-box">
+          “রাগ করলে বলিস, অভিমান হলে শোনাস—কিন্তু চুপ থেকে ইগনোর করিস না। তোর জায়গাটা আমার কাছে কখনো সাধারণ ছিল না।”
+        </div>
+      </div>
+
+      <div class="panel" id="p-pass">
+        <strong>🏍️ VIP Best Friend Reset Pass</strong><br />
+        এক কাপ কফি, কোনো অজুহাত ছাড়া ১০ মিনিটের খোলা কথা, আর পুরনো সব দূরত্ব মুছে ফেলার প্রতিশ্রুতি।
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="talkBtn" type="button">রাগ ভাঙাবো 🤝</button>
+        <button class="btn btn-secondary" id="missBtn" type="button">মিস করছি 🤍</button>
+      </div>
+
+      <div class="reply-box" id="replyBox"></div>
+    </section>
+  </main>
+
+  <script>
+    const openVault = document.getElementById("openVault");
+    const revealArea = document.getElementById("revealArea");
+    const meterFill = document.getElementById("meterFill");
+    const meterLabel = document.getElementById("meterLabel");
+    const talkBtn = document.getElementById("talkBtn");
+    const missBtn = document.getElementById("missBtn");
+    const replyBox = document.getElementById("replyBox");
+    const tabs = document.querySelectorAll(".tab");
+    const panels = {
+      meaning: document.getElementById("p-meaning"),
+      emotion: document.getElementById("p-emotion"),
+      honest: document.getElementById("p-honest"),
+      pass: document.getElementById("p-pass")
+    };
+
+    const colors = ["#ff6b9d", "#f4c96b", "#ff477e", "#ffd166", "#c77dff"];
+    function confetti(count = 45) {
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement("div");
+        d.className = "confetti";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = colors[Math.floor(Math.random() * colors.length)];
+        d.style.animationDuration = (2.1 + Math.random() * 2.1) + "s";
+        d.style.animationDelay = (Math.random() * 0.35) + "s";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 4600);
+      }
+    }
+
+    openVault.addEventListener("click", () => {
+      openVault.querySelector(".seal-icon").textContent = "👑";
+      openVault.querySelector(".seal-text").textContent = "VIP কার্ড খোলা";
+      revealArea.classList.add("show");
+      meterFill.style.width = "42%";
+      meterLabel.textContent = "কথা বললে কমবে";
+      confetti(55);
+    });
+
+    tabs.forEach(t => {
+      t.addEventListener("click", () => {
+        tabs.forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        Object.values(panels).forEach(p => p.classList.remove("active"));
+        panels[t.dataset.p].classList.add("active");
+      });
+    });
+
+    talkBtn.addEventListener("click", () => {
+      meterFill.style.width = "8%";
+      meterLabel.textContent = "প্রায় শেষ";
+      replyBox.textContent = "তাহলে আজই একটু সময় বের করে খোলা মনে কথা বলিস।";
+      confetti(35);
+    });
+
+    missBtn.addEventListener("click", () => {
+      replyBox.textContent = "বেস্ট ফ্রেন্ডের জায়গাটা খালি থাকলে সবকিছুই অসম্পূর্ণ লাগে।";
+      confetti(22);
+    });
+  </script>
+</body>
+</html>
